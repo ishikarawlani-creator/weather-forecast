@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>Weather Dashboard</h1>
+            <form id="search-form" class="search-box">
+                <input type="text" id="city-input" placeholder="Enter city name... (e.g., London, Tokyo)" required autocomplete="off">
+                <button type="submit">Search</button>
+            </form>
+        </header>
+
+        <main>
+            <!-- Loading State Indicator -->
+            <div id="loading-indicator" class="status-container hidden">
+                <div class="spinner"></div>
+                <p>Fetching real-time data...</p>
+            </div>
+
+            <!-- Error State Message -->
+            <div id="error-message" class="status-container error hidden">
+                <p id="error-text">City not found. Please try again.</p>
+            </div>
+
+            <!-- Weather Content Area -->
+            <div id="weather-content" class="hidden">
+                <!-- Current Weather Display -->
+                <section class="current-weather-card">
+                    <h2 id="location-name">City Name</h2>
+                    <div class="current-main">
+                        <span id="current-temp" class="temp-display">--°C</span>
+                        <p id="current-condition" class="condition-display">Clear</p>
+                    </div>
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">Wind Speed</span>
+                            <span id="wind-speed" class="value">-- km/h</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Multi-day Forecast Display -->
+                <section class="forecast-section">
+                    <h3>7-Day Forecast</h3>
+                    <div id="forecast-container" class="forecast-grid">
+                        <!-- Cards will be generated via JavaScript -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
